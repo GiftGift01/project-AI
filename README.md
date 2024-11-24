@@ -1,5 +1,6 @@
 # COMP-472-Project
-This project includes implementations of four machine learning models: Gaussian Naive Bayes, Decision Tree, Multilayer Perceptron (MLP), and Convolutional Neural Network (CNN)
+This project includes implementations of four machine learning models: Gaussian Naive Bayes, Decision Tree, Multilayer Perceptron (MLP), and Convolutional Neural Network (CNN).<br />
+By Rohan Das (40177213) & Ayibiowu Gift (40126394)
 # Content
 - datapreparation.py - Preparation of the datasets that will be used for all the models. A GPU were used to run the models. <br />
 - GaussianNaiveBayes.py - Implementation of the Gaussiance Naive Bayes (Scikit and Numpy). No Models saved. <br />
