@@ -16,7 +16,7 @@ By Rohan Das (40177213) & Ayibiowu Gift (40126394)
 - As mentionned above, for each CNN and MLP models (including their variants) can be runned independently. The dataprocessing will re-run every time.
 - For DecisionTree and Naive Bayes, all the models and their variants will run at the same time (sequentially). 
 # Once the Model is trained
-- The models for CNN and MLP have already been trained and saved. Note: They may not be on github because the file is too bug but it will definitely be in the zip file.
+- The models for CNN and MLP have already been trained and saved.
 - No models have been saved for the DecisionTree and Naive Bayes (they run very quickly).
 
 # Large Models
