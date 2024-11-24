@@ -21,3 +21,6 @@ By Rohan Das (40177213) & Ayibiowu Gift (40126394)
 
 # Large Models
 To store the large CNN models, we used Git LFS.
+
+# Notes
+ 1. Once a confusion matrix pops up, you have to close it so that it can show the next one. This applies only for the Naive Bayes and DecisionTree.
