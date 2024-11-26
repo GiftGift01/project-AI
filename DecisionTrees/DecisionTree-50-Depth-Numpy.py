@@ -1,4 +1,5 @@
 import os
+import pickle
 
 import joblib
 import seaborn
@@ -89,15 +90,18 @@ class DecisionTree:
         return np.array([traverse(row, self.tree) for row in X])
 
 
-model_name_path = "numpy_decision_tree_50_model.joblib"
+model_name_path = "numpy_decision_tree_50_model.pkl"
 
 if not os.path.exists(model_name_path):
-    custom_tree = DecisionTree(max_depth=50)
-    custom_tree.fit(train_features_pca, train_labels)
-    joblib.dump(custom_tree, model_name_path)
+    with open(model_name_path, 'wb') as outp:
+        custom_tree = DecisionTree(max_depth=50)
+        custom_tree.fit(train_features_pca, train_labels)
+        pickle.dump(custom_tree, outp, pickle.HIGHEST_PROTOCOL)
 else:
-    custom_tree = DecisionTree(max_depth=50)
-    custom_tree = joblib.load(model_name_path)
+    with open(model_name_path, 'rb') as inp:
+        custom_tree = DecisionTree(max_depth=50)
+        custom_tree = pickle.load(inp)
+
 
 test_predictions = custom_tree.predict(test_features_pca)
 accuracy = accuracy_score(test_labels, test_predictions)

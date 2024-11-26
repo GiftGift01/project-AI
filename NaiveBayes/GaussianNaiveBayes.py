@@ -1,4 +1,5 @@
 import os
+import pickle
 
 import joblib
 import seaborn
@@ -53,15 +54,17 @@ class GaussianNaiveBayes:
 
 gnb = GaussianNaiveBayes()
 gnb.fit(train_features_pca, train_labels)
-model_name_path = "numpy_naive_bayes_model.joblib"
+model_name_path = "numpy_naive_bayes_model.pkl"
 
 if not os.path.exists(model_name_path):
-    gnb = GaussianNB()
-    gnb.fit(train_features_pca, train_labels)
-    joblib.dump(gnb, model_name_path)
+    with open(model_name_path, 'wb') as outp:
+        gnb = GaussianNB()
+        gnb.fit(train_features_pca, train_labels)
+        pickle.dump(gnb, outp, pickle.HIGHEST_PROTOCOL)
 else:
-    gnb = GaussianNB()
-    gnb = joblib.load(model_name_path)
+    with open(model_name_path, 'rb') as inp:
+        gnb2 = GaussianNB()
+        gnb2 = pickle.load(inp)
 
 y_pred = gnb.predict(test_features_pca)
 

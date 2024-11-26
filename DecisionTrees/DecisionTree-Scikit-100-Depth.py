@@ -1,4 +1,5 @@
 import os
+import pickle
 
 import joblib
 import seaborn
@@ -12,15 +13,17 @@ import matplotlib.pyplot as plt
 # DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
 # DT.fit(train_features_pca, train_labels)
 
-model_name_path = "scikit_decision_tree_100_model.joblib"
+model_name_path = "scikit_decision_tree_100_model.pkl"
 
 if not os.path.exists(model_name_path):
-    DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
-    DT.fit(train_features_pca, train_labels)
-    joblib.dump(DT, model_name_path)
+    with open(model_name_path, 'wb') as outp:
+        DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
+        DT.fit(train_features_pca, train_labels)
+        pickle.dump(DT, outp, pickle.HIGHEST_PROTOCOL)
 else:
-    DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
-    DT = joblib.load(model_name_path)
+    with open(model_name_path, 'rb') as inp:
+        DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
+        DT = pickle.load(inp)
 
 test_pred = DT.predict(test_features_pca)
 accuracy = accuracy_score(test_labels, test_pred)
