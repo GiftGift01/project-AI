@@ -1,4 +1,6 @@
 import os
+import pickle
+
 import torch
 import seaborn
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
@@ -8,15 +10,19 @@ from sklearn.naive_bayes import GaussianNB
 import matplotlib.pyplot as plt
 import joblib
 
-model_name_path = "scikit_naive_bayes_model.joblib"
+model_name_path = "scikit_naive_bayes_model.pkl"
 
 if not os.path.exists(model_name_path):
-    gnb2 = GaussianNB()
-    gnb2.fit(train_features_pca, train_labels)
-    joblib.dump(gnb2, model_name_path)
+    with open(model_name_path, 'wb') as outp:
+        gnb2 = GaussianNB()
+        gnb2.fit(train_features_pca, train_labels)
+        pickle.dump(gnb2, outp, pickle.HIGHEST_PROTOCOL)
+
 else:
-    gnb2 = GaussianNB()
-    gnb2 = joblib.load(model_name_path)
+    with open(model_name_path, 'rb') as inp:
+        gnb2 = GaussianNB()
+        gnb2 = pickle.load(inp)
+
 
 test_pred = gnb2.predict(test_features_pca)
 accuracy = accuracy_score(test_labels, test_pred)
