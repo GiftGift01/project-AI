@@ -1,3 +1,6 @@
+import os
+
+import joblib
 import seaborn
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 from datapreparation import test_features_pca, train_features_pca, train_labels, test_labels
@@ -50,6 +53,15 @@ class GaussianNaiveBayes:
 
 gnb = GaussianNaiveBayes()
 gnb.fit(train_features_pca, train_labels)
+model_name_path = "numpy_naive_bayes_model.joblib"
+
+if not os.path.exists(model_name_path):
+    gnb = GaussianNB()
+    gnb.fit(train_features_pca, train_labels)
+    joblib.dump(gnb, model_name_path)
+else:
+    gnb = GaussianNB()
+    gnb = joblib.load(model_name_path)
 
 y_pred = gnb.predict(test_features_pca)
 

@@ -1,5 +1,7 @@
+import os
+
+import joblib
 import seaborn
-from sklearn.tree import DecisionTreeClassifier
 from datapreparation import test_features_pca, train_features_pca, train_labels, test_labels
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 import matplotlib.pyplot as plt
@@ -89,8 +91,16 @@ class DecisionTree:
 
 
 
-custom_tree = DecisionTree(max_depth=100)
-custom_tree.fit(train_features_pca, train_labels)
+model_name_path = "numpy_decision_tree_100_model.joblib"
+
+if not os.path.exists(model_name_path):
+    custom_tree = DecisionTree(max_depth=100)
+    custom_tree.fit(train_features_pca, train_labels)
+    joblib.dump(custom_tree, model_name_path)
+else:
+    custom_tree = DecisionTree(max_depth=100)
+    custom_tree = joblib.load(model_name_path)
+
 test_predictions = custom_tree.predict(test_features_pca)
 accuracy = accuracy_score(test_labels, test_predictions)
 precision = precision_score(test_labels, test_predictions, average='weighted')

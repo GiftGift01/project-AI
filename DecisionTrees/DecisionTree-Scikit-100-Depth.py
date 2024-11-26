@@ -1,17 +1,28 @@
+import os
+
+import joblib
 import seaborn
 from sklearn.tree import DecisionTreeClassifier
 from datapreparation import test_features_pca, train_features_pca, train_labels, test_labels
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 import matplotlib.pyplot as plt
-import numpy as np
 
 
 
-DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
-DT.fit(train_features_pca, train_labels)
+# DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
+# DT.fit(train_features_pca, train_labels)
+
+model_name_path = "scikit_decision_tree_100_model.joblib"
+
+if not os.path.exists(model_name_path):
+    DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
+    DT.fit(train_features_pca, train_labels)
+    joblib.dump(DT, model_name_path)
+else:
+    DT = DecisionTreeClassifier(criterion='gini', max_depth=100)
+    DT = joblib.load(model_name_path)
 
 test_pred = DT.predict(test_features_pca)
-
 accuracy = accuracy_score(test_labels, test_pred)
 precision = precision_score(test_labels, test_pred, average='weighted')
 recall = recall_score(test_labels, test_pred, average='weighted')
