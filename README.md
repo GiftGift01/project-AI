@@ -2,7 +2,9 @@
 This project includes implementations of four machine learning models: Gaussian Naive Bayes, Decision Tree, Multilayer Perceptron (MLP), and Convolutional Neural Network (CNN).<br />
 By Rohan Das (40177213) & Ayibiowu Gift (40126394)  <br />
 
-NOTE: The accuracy of the mdoel changes based on the computer used to run it
+# Note: 
+1. The accuracy of the model varies based on the computer.
+2. The code was was developed using a GPU (CUDA).
 # Content
 - datapreparation.py - Preparation of the datasets that will be used for all the models. A GPU were used to run the models. <br />
 - NaiveBayes Folder. Within that folder, it contains the implementation for the numpy and scikit including their variants. <br />
@@ -19,8 +21,7 @@ NOTE: The accuracy of the mdoel changes based on the computer used to run it
 - For DecisionTree and Naive Bayes, all the models and their variants will run at the same time (sequentially). 
 # Once the Model is trained
 - The models for CNN and MLP have already been trained and saved.
-- No models have been saved for the DecisionTree and Naive Bayes (they run very quickly).
 
 # Large Models
-To store the large CNN models, we used Git LFS.
+To store the large CNN models, we used Git LFS. You must have Git LFS installed to be able to run the CNN and MLP models.
 
